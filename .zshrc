@@ -96,6 +96,9 @@ source ~/.oh-my-zsh/oh-my-zsh.sh
 
 # User configuration
 
+export PATH="PATH:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/opt/fzf/bin"
+
+
 # export MANPATH="/usr/local/man:$MANPATH"
 
 # You may need to manually set your language environment
@@ -132,8 +135,6 @@ alias path='echo -e ${PATH//:/\\n}'
 alias ..="cd .."
 alias ...="cd ../.."
 alias ....="cd ../../.."
-alias ~="cd ~"
-alias bt="btm --battery --group-processes --tree --hide_table_gap"
 
 
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
@@ -270,9 +271,6 @@ rangercd() {
   trap - EXIT
 }
 
-alias ranger="rangercd"
-
-export PATH="$HOME/.local/bin:$PATH"
 
 export EDITOR="nvim"
 export VISUAL="nvim"
@@ -288,3 +286,12 @@ function y() {
 
 # Set up fzf key bindings and fuzzy completion
 source <(fzf --zsh)
+
+
+nfz()
+{selected_file=$(fzf --preview 'bat {}')
+
+  if [ -n "$selected_file" ]; then
+    nvim "$selected_file"
+    fi}
+
