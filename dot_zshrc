@@ -77,7 +77,6 @@ COMPLETION_WAITING_DOTS="true"
 plugins=( git
           zsh-autosuggestions
           zsh-syntax-highlighting
-          yazi-zoxide-zsh
           aliases
   )
 export ZSH=/Users/user/.oh-my-zsh
