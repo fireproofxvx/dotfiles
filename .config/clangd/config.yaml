@@ -1,0 +1,11 @@
+CompileFlags:
+  Add: [-I/opt/homebrew/include, -I/opt/homebrew/opt/opencv, -L/opt/homebrew/lib]
+
+  If:
+  PathMatch: .*\.(c|cc|cpp|cxx|h|hh|hpp)$
+CompileFlags:
+  Add:
+    - -std=c++17
+    - -I/opt/homebrew/opt/opencv/include/opencv4
+
+

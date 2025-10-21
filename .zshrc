@@ -1,15 +1,7 @@
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-
+eval "$(starship init zsh)"
 eval "$(zoxide init zsh)"
+export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
+
 
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
@@ -21,7 +13,6 @@ eval "$(zoxide init zsh)"
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="powerlevel10k/powerlevel10k"
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -86,7 +77,7 @@ COMPLETION_WAITING_DOTS="true"
 plugins=( git
           zsh-autosuggestions
           zsh-syntax-highlighting
-          vscode
+          yazi-zoxide-zsh
           aliases
   )
 export ZSH=/Users/user/.oh-my-zsh
@@ -96,7 +87,7 @@ source ~/.oh-my-zsh/oh-my-zsh.sh
 
 # User configuration
 
-export PATH="PATH:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin:/usr/local/opt/fzf/bin"
+export PATH="PATH:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/opt/fzf/bin"
 
 
 # export MANPATH="/usr/local/man:$MANPATH"
@@ -137,46 +128,6 @@ alias ...="cd ../.."
 alias ....="cd ../../.."
 
 
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-
-
-# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
-[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
-
-
-
-
-
-
-
-
-# Dracula Theme (for zsh-syntax-highlighting)
-#
-# https://github.com/zenorocha/dracula-theme
-#
-# Copyright 2021, All rights reserved
-#
-# Code licensed under the MIT license
-# http://zenorocha.mit-license.org
-#
-# @author George Pickering <@bigpick>
-# @author Zeno Rocha <hi@zenorocha.com>
-# Paste this files contents inside your ~/.zshrc before you activate zsh-syntax-highlighting
-ZSH_HIGHLIGHT_HIGHLIGHTERS=(main cursor)
-typeset -gA ZSH_HIGHLIGHT_STYLES
-# Default groupings per, https://spec.draculatheme.com, try to logically separate
-# possible ZSH_HIGHLIGHT_STYLES settings accordingly...?
-#
-# Italics not yet supported by zsh; potentially soon:
-#    https://github.com/zsh-users/zsh-syntax-highlighting/issues/432
-#    https://www.zsh.org/mla/workers/2021/msg00678.html
-# ... in hopes that they will, labelling accordingly with ,italic where appropriate
-#
-# Main highlighter styling: https://github.com/zsh-users/zsh-syntax-highlighting/blob/master/docs/highlighters/main.md
-#
-## General
-### Diffs
-### Markup
 ## Classes
 ## Comments
 ZSH_HIGHLIGHT_STYLES[comment]='fg=#6272A4'
@@ -240,10 +191,6 @@ ZSH_HIGHLIGHT_STYLES[redirection]='fg=#F8F8F2'
 ZSH_HIGHLIGHT_STYLES[arg0]='fg=#F8F8F2'
 ZSH_HIGHLIGHT_STYLES[default]='fg=#F8F8F2'
 ZSH_HIGHLIGHT_STYLES[cursor]='standout'
-source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
-source /opt/homebrew/share/powerlevel10k/powerlevel10k.zsh-theme
-source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-source /Users/user/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
@@ -252,24 +199,12 @@ export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init --path)"
 eval "$(pyenv init -)"
 
-# Ranger + auto-cd enhancement
-rangercd() {
-  local tmpfile dir
 
-  tmpfile="$(mktemp -t ranger_cd_XXXXXX)"
-  trap 'rm -f "$tmpfile"' EXIT
 
-  ranger --choosedir="$tmpfile" "$@"
 
-  if [[ -f "$tmpfile" ]]; then
-    dir="$(<"$tmpfile")"
-    if [[ -d "$dir" && "$dir" != "$PWD" ]]; then
-      cd "$dir" || echo "Failed to change directory to: $dir"
-    fi
-  fi
 
-  trap - EXIT
-}
+
+
 
 
 export EDITOR="nvim"
@@ -295,3 +230,11 @@ nfz()
     nvim "$selected_file"
     fi}
 
+
+export STM32_PRG_PATH=/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer/STM32CubeProgrammer.app/Contents/MacOs/binexport PATH="/Applications/STMicroelectronics/STM32Cube/STM32CubeProgrammer.app/Contents/MacOS:$PATH"
+# Raylib include and library paths
+export CPATH="/opt/homebrew/include:$CPATH"
+export LIBRARY_PATH="/opt/homebrew/lib:$LIBRARY_PATH"
+export PKG_CONFIG_PATH="/opt/homebrew/lib/pkgconfig:$PKG_CONFIG_PATH"
+
+export PATH="$(brew --prefix llvm)/bin:$PATH"
